@@ -39,6 +39,7 @@
     const lines = (typeof engineLines !== 'undefined' ? engineLines : []).slice(-8).join('\n');
     panel.textContent = `UE debug (Ctrl+Alt+D)\nfps ${fps}  worst ${worst} ms  cover ${typeof coverState !== 'undefined' ? coverState : '?'}  wasm ${memory()}\n`
       + `gpu ${typeof gpuMem !== 'undefined' && gpuMem.summary ? gpuMem.summary() : 'n/a'}\n`
+      + `tier ${typeof runningTier === 'function' ? runningTier() : '?'}  canvas ${(document.querySelector('canvas') || {}).width || '?'}x${(document.querySelector('canvas') || {}).height || '?'}  scene dpr ${(document.querySelector('meta[name="ue-max-dpr"]') || {}).content || '?'}  screen dpr ${(document.querySelector('meta[name="ue-touch-dpr"]') || {}).content || '?'}\n`
       + `marks ${marks}\nsw ${sw}\n--- engine\n${lines}`;
   };
   setInterval(render, 500);
