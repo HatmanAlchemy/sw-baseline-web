@@ -38,6 +38,7 @@
     const marks = Object.entries((window.__harness && window.__harness.timings) || {}).map(([k, v]) => k + ' ' + v).join('  ');
     const lines = (typeof engineLines !== 'undefined' ? engineLines : []).slice(-8).join('\n');
     panel.textContent = `UE debug (Ctrl+Alt+D)\nfps ${fps}  worst ${worst} ms  cover ${typeof coverState !== 'undefined' ? coverState : '?'}  wasm ${memory()}\n`
+      + `gpu ${typeof gpuMem !== 'undefined' && gpuMem.summary ? gpuMem.summary() : 'n/a'}\n`
       + `marks ${marks}\nsw ${sw}\n--- engine\n${lines}`;
   };
   setInterval(render, 500);

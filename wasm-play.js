@@ -275,7 +275,9 @@ const gpuMem = (() => {
     };
   }
   window.addEventListener('ue-ready', () => report('at ready'), { once: true });
-  return { report };
+  // 21 Dec 2026: one-line summary for the debug overlay (wasm-debug.js shows it as the 'gpu' line)
+  const summary = () => { const t = total(); if (t > peak) peak = t; return MB(t) + ' MB now, peak ' + MB(peak) + ' MB (textures ' + MB(live.texture) + ', buffers ' + MB(live.buffer) + ', canvas ' + MB(canvasBytes) + ')'; };
+  return { report, summary };
 })();
 
 // 20 Dec 2026 - GPU probe (diagnostic, Paris iPad crash). Prints PAGE GPU_PROBE lines; changes nothing else. Remove when done.
